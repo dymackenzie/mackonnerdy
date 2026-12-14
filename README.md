@@ -19,7 +19,7 @@ npm run lint
 - `src/app/` — routes: `/` (home), `/about` (journey + results), `/media`
   (media & partners), `/coaching`, `/contact`.
 - `src/components/` — `Header`, `Footer`, `HeroVideo` (ambient hero),
-  `Reveal` (scroll animation), `ContactForm`, `Placeholder`, `ui` (Container/CTA/Eyebrow).
+  `Rail` (draggable rows), `ContactForm`, `Placeholder`, `ui` (Container/CTA).
 - `src/content/*.ts` — **all copy lives here.** Edit these to update the site;
   no need to touch JSX.
 - `public/media/` — real photos/video go here. See

@@ -1,58 +1,31 @@
 @import "tailwindcss";
 
 /* =========================================================================
-   Mackonner Dy — brand system
-   Brutalist sportswear: court-black + volt-lime, blocky mono type, zero radius.
+   Mackonner Dy: sage paper, ink and one lime. Square corners, fine grain.
+   Type is Archivo (condensed for big type, normal width for reading) plus
+   JetBrains Mono for small labels.
    ========================================================================= */
 
 @theme {
-  /* Core palette — deep court black + crisp bright paper */
   --color-ink: #0c0f0e;
-  --color-ink-soft: #161b1b;
-  --color-ink-line: #273433;
   --color-paper: #edf0e8;
-  --color-paper-bright: #f8faf2;
-  --color-paper-dim: #c0c7bb;
+  --color-tone: #e2e6da;
+  --color-muted: #5b605a; /* 5:1+ on paper and tone */
+  --color-volt: #c6f500; /* fills only, never text on paper */
 
-  /* Pickleball energy.
-     NOTE: the historical gold/clay/court tokens now carry the bold palette so
-     existing utilities keep working:
-       gold  = electric court teal (readable accent on light AND dark)
-       clay  = hot flame coral
-       court = deep court teal (backdrops + ambient blooms) */
-  --color-gold: #0ea5a0;
-  --color-gold-bright: #2fe0d4;
-  --color-clay: #ff5436;
-  --color-court: #0a8f8a;
+  --font-sans: var(--font-archivo), system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
 
-  /* Signature accents */
-  --color-volt: #c6f500;        /* lime-volt — the pickleball ball */
-  --color-volt-bright: #d8ff3d;
-  --color-aqua: #16c8c2;
-  --color-flame: #ff5436;
-  --color-magenta: #ff2e88;
-
-  /* Type — blocky display mono + clean body mono */
-  --font-display: var(--font-display-mono), ui-monospace, "Courier New", monospace;
-  --font-sans: var(--font-body-mono), ui-monospace, "Courier New", monospace;
-
-  /* Motion */
   --ease-out-soft: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-:root {
-  --background: var(--color-paper);
-  --foreground: var(--color-ink);
-}
-
 * {
-  border-color: color-mix(in srgb, var(--color-ink) 12%, transparent);
+  border-color: color-mix(in srgb, var(--color-ink) 15%, transparent);
 }
 
 html {
   scroll-behavior: smooth;
   -webkit-font-smoothing: antialiased;
-  /* belt-and-suspenders: decorative watermarks never trigger sideways scroll */
   overflow-x: hidden;
 }
 
@@ -60,59 +33,148 @@ body {
   background-color: var(--color-paper);
   color: var(--color-ink);
   font-family: var(--font-sans);
-  letter-spacing: -0.01em;
-  position: relative;
+  font-size: 17px;
+  line-height: 1.6;
 }
 
-/* ---- Blocky: kill every rounded corner site-wide (sportswear/brutalist) ---- */
+/* Square corners everywhere */
 *,
 *::before,
 *::after {
   border-radius: 0 !important;
 }
 
-/* ---- Custom cursor (fine-pointer devices only) ---- */
-@media (pointer: fine) {
-  html.has-custom-cursor,
-  html.has-custom-cursor * {
-    cursor: none !important;
-  }
-}
-.cursor-dot,
-.cursor-ring {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 9999;
-  pointer-events: none;
-  mix-blend-mode: difference;
-  will-change: transform;
-}
-.cursor-dot {
-  width: 8px;
-  height: 8px;
+::selection {
   background: var(--color-volt);
-  opacity: 0;
-}
-.cursor-ring {
-  width: 30px;
-  height: 30px;
-  border: 1.5px solid var(--color-volt);
-  opacity: 0;
-  transition: width 0.18s var(--ease-out-soft), height 0.18s var(--ease-out-soft),
-    background-color 0.18s var(--ease-out-soft);
-}
-.cursor-ring.is-hover {
-  width: 52px;
-  height: 52px;
-  background: color-mix(in srgb, var(--color-volt) 18%, transparent);
-}
-.cursor-ring.is-down {
-  width: 22px;
-  height: 22px;
+  color: var(--color-ink);
 }
 
-/* ---- Horizontal scroll rails (videos / press) ---- */
+/* Fine film grain over the whole site */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  pointer-events: none;
+  opacity: 0.4;
+  mix-blend-mode: soft-light;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+}
+
+/* ---- Type: label 13 / body 17 / lead + h2 / display ---- */
+.label {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.lead {
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 1.14;
+  letter-spacing: -0.02em;
+}
+
+/* Only condensed type gets uppercased */
+.cond,
+.h2,
+.display {
+  font-stretch: 62%;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.h2 {
+  font-size: clamp(1.75rem, 3.2vw, 2.75rem);
+  line-height: 0.95;
+}
+
+.display {
+  font-size: clamp(3.5rem, 9vw, 8rem);
+  line-height: 0.86;
+}
+
+/* no one-word last lines on big headings */
+.h2,
+.display {
+  text-wrap: balance;
+}
+
+/* ---- Buttons: lime wipes up from the bottom on hover ---- */
+.btn {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  display: inline-flex;
+  align-items: center;
+  padding: 0.95rem 1.4rem;
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+  background: var(--color-ink);
+  color: var(--color-paper);
+  transition: color 0.45s var(--ease-out-soft);
+}
+.btn-light {
+  background: var(--color-paper);
+  color: var(--color-ink);
+}
+.btn::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--color-volt);
+  transform: translateY(101%);
+  transition: transform 0.45s var(--ease-out-soft);
+}
+@media (hover: hover) {
+  .btn:hover {
+    color: var(--color-ink);
+  }
+  .btn:hover::before {
+    transform: none;
+  }
+}
+.btn:active {
+  transform: translateY(1px);
+}
+
+/* ---- Links ---- */
+.link {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.28em;
+}
+@media (hover: hover) {
+  .link:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+.link-underline {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-position: 0 100%;
+  background-repeat: no-repeat;
+  background-size: 0% 1px;
+  transition: background-size 0.4s var(--ease-out-soft);
+}
+.link-underline:hover {
+  background-size: 100% 1px;
+}
+
+/* ---- Highlighter: lime swipe across ==keywords== in body copy ---- */
+mark.mark,
+.mark {
+  background-color: transparent;
+  background-image: linear-gradient(to top, var(--color-volt) 0 38%, transparent 38%);
+  color: inherit;
+  padding: 0 0.06em;
+  box-decoration-break: clone;
+  -webkit-box-decoration-break: clone;
+}
+
+/* ---- Horizontal scroll rails (photos / videos / press) ---- */
 .scroll-x {
   display: flex;
   overflow-x: auto;
@@ -129,205 +191,74 @@ body {
   flex: 0 0 auto;
 }
 
-/* Film grain — tactile texture floating over the whole site (light + dark) */
-body::before {
-  content: "";
-  position: fixed;
-  inset: 0;
-  z-index: 100;
-  pointer-events: none;
-  opacity: 0.4;
-  mix-blend-mode: soft-light;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+/* ---- Hero: the video frame pulls in from the edges as the page scrolls ---- */
+@keyframes hero-frame {
+  from {
+    clip-path: inset(0 0 0 0);
+  }
+  to {
+    clip-path: inset(4.5rem 1.25rem 0 1.25rem);
+  }
 }
-
-/* ---- Textured surfaces: gradient blooms + faint court grid behind content ----
-   Applied alongside a bg color; background-image paints above the color,
-   below the element's own content (no stacking headaches). */
-.tex-warm {
-  background-image:
-    radial-gradient(48rem 40rem at 110% -10%, color-mix(in srgb, var(--color-gold) 10%, transparent) 0%, transparent 55%),
-    radial-gradient(42rem 38rem at -12% 115%, color-mix(in srgb, var(--color-clay) 6%, transparent) 0%, transparent 55%),
-    radial-gradient(color-mix(in srgb, var(--color-ink) 7%, transparent) 1px, transparent 1.4px);
-  background-size: auto, auto, 1.4rem 1.4rem;
-  background-position: center, center, center;
-}
-
-.tex-dark {
-  background-image:
-    radial-gradient(46rem 40rem at 105% -5%, color-mix(in srgb, var(--color-gold) 18%, transparent) 0%, transparent 50%),
-    radial-gradient(40rem 38rem at -10% 110%, color-mix(in srgb, var(--color-court) 34%, transparent) 0%, transparent 55%),
-    radial-gradient(color-mix(in srgb, var(--color-paper) 8%, transparent) 1px, transparent 1.4px);
-  background-size: auto, auto, 1.4rem 1.4rem;
-  background-position: center, center, center;
-}
-
-/* ---- Soft section transitions ----
-   Mid-page dark bands use a soft shadow only — NO rounded corners — so a
-   white→black transition in the body of a page reads as a gentle feather, not
-   a stray rounded notch. Rounded shoulders are reserved for the top-of-page
-   transition (page header / ticker) and kept subtle. */
-.panel-soft {
-  box-shadow:
-    0 -14px 44px -30px rgba(20, 18, 13, 0.5),
-    0 14px 44px -30px rgba(20, 18, 13, 0.5);
-}
-.panel-dark-bottom {
-  border-bottom-left-radius: 1rem;
-  border-bottom-right-radius: 1rem;
-  box-shadow: 0 22px 50px -46px rgba(20, 18, 13, 0.6);
-}
-@media (min-width: 768px) {
-  .panel-dark-bottom {
-    border-bottom-left-radius: 1.5rem;
-    border-bottom-right-radius: 1.5rem;
+@supports (animation-timeline: scroll()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-frame {
+      animation: hero-frame linear both;
+      animation-timeline: scroll(root);
+      animation-range: 0px 70vh;
+    }
   }
 }
 
-/* ---- Highlighter mark: volt-lime swipe across keywords in body copy ---- */
-mark.mark,
-.mark {
-  background-color: transparent;
-  background-image: linear-gradient(
-    to top,
-    color-mix(in srgb, var(--color-volt) 88%, transparent) 0,
-    color-mix(in srgb, var(--color-volt) 88%, transparent) 38%,
-    transparent 38%
-  );
-  color: inherit;
-  font-weight: 600;
-  padding: 0 0.06em;
-  border-radius: 0.12em;
-  box-decoration-break: clone;
-  -webkit-box-decoration-break: clone;
+/* ---- Page change: an ink cover with the MD mark lifts off the new page ---- */
+.page-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: var(--color-ink);
+  color: var(--color-volt);
+  pointer-events: none;
+  animation: cover-lift 0.65s cubic-bezier(0.76, 0, 0.24, 1) 0.15s both;
+}
+@keyframes cover-lift {
+  to {
+    transform: translateY(-100%);
+  }
 }
 
-::selection {
-  background: var(--color-volt);
-  color: var(--color-ink);
+/* ---- Footer sign-off: each letter fills with a photo on hover ---- */
+.footer-mark {
+  display: flex;
+  justify-content: space-between;
+  padding-inline: 1.5vw;
+  font-size: 19.5vw;
+  line-height: 0.78;
+  transform: translateY(0.07em);
 }
-
-/* Display typography niceties */
-.font-display {
-  font-family: var(--font-display);
-  font-optical-sizing: auto;
+.footer-mark span {
+  background-size: cover;
+  background-position: center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  transition: color 0.3s var(--ease-out-soft);
 }
-
-.eyebrow {
-  font-family: var(--font-sans);
-  font-size: 0.6rem;
-  font-weight: 600;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
+/* photos only load once the footer is close, and only on hover devices */
+.footer-mark.is-near span {
+  background-image: var(--photo);
 }
-
-/* Fluid display headline — blocky mono, tight, athletic (dialed smaller + lighter) */
-.display-xl {
-  font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 0.96;
-  letter-spacing: -0.03em;
-  font-size: clamp(1.75rem, 4.4vw, 3.5rem);
-  text-transform: uppercase;
-}
-
-.display-lg {
-  font-family: var(--font-display);
-  font-weight: 600;
-  line-height: 1;
-  letter-spacing: -0.02em;
-  font-size: clamp(1.3rem, 2.6vw, 2.1rem);
-  text-transform: uppercase;
-}
-
-/* Thin rule */
-.hairline {
-  height: 1px;
-  background: linear-gradient(
-    to right,
-    transparent,
-    color-mix(in srgb, var(--color-ink) 30%, transparent),
-    transparent
-  );
-}
-
-/* Entrance animations — staggered page-load reveals */
-@keyframes rise {
-  from { opacity: 0; transform: translateY(24px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-@keyframes veil {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-@keyframes drift {
-  from { transform: scale(1.08) translate3d(0, 0, 0); }
-  to { transform: scale(1.14) translate3d(-1.5%, -1%, 0); }
-}
-
-.rise {
-  opacity: 0;
-  animation: rise 0.9s var(--ease-out-soft) forwards;
-}
-
-/* Slow ambient drift on the hero video */
-.hero-drift {
-  animation: drift 24s ease-in-out infinite alternate;
-}
-
-/* Scroll-reveal (paired with IntersectionObserver in Reveal.tsx) */
-.reveal {
-  opacity: 0;
-  transform: translateY(28px);
-  transition: opacity 0.9s var(--ease-out-soft), transform 0.9s var(--ease-out-soft);
-  will-change: opacity, transform;
-}
-.reveal.is-visible {
-  opacity: 1;
-  transform: none;
+@media (hover: hover) {
+  .footer-mark.is-near span:hover {
+    color: transparent;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  .rise, .reveal { opacity: 1 !important; transform: none !important; animation: none !important; }
-  .hero-drift { animation: none !important; }
-}
-
-/* Marquee ticker */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.marquee-track {
-  display: inline-flex;
-  white-space: nowrap;
-  animation: marquee 32s linear infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
-}
-
-/* Outlined display text (decorative) */
-.text-outline {
-  color: transparent;
-  -webkit-text-stroke: 1px color-mix(in srgb, currentColor 45%, transparent);
-}
-
-/* Soft inner card sheen */
-.card-sheen {
-  box-shadow:
-    inset 0 1px 0 0 color-mix(in srgb, white 8%, transparent),
-    0 24px 60px -30px rgba(20, 18, 13, 0.55);
-}
-
-/* Underline link affordance */
-.link-underline {
-  background-image: linear-gradient(currentColor, currentColor);
-  background-position: 0 100%;
-  background-repeat: no-repeat;
-  background-size: 0% 1px;
-  transition: background-size 0.4s var(--ease-out-soft);
-}
-.link-underline:hover {
-  background-size: 100% 1px;
+  html {
+    scroll-behavior: auto;
+  }
+  .page-cover {
+    display: none;
+  }
 }

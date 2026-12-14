@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Forms</title>
+  </head>
+  <body>
+    <!--
+      Netlify only detects forms in static HTML at deploy time, and Next.js pages aren't
+      static files, so the contact form's fields live here too and it posts to this file.
+      Keep the fields in sync with src/components/ContactForm.tsx.
+    -->
+    <form name="contact" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="contact" />
+      <input name="bot-field" />
+      <input name="name" type="text" />
+      <input name="email" type="email" />
+      <input name="topic" type="text" />
+      <textarea name="message"></textarea>
+    </form>
+  </body>
+</html>

@@ -2,215 +2,139 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { PageHeader } from "@/components/PageHeader";
 import { Placeholder } from "@/components/Placeholder";
-import { Reveal } from "@/components/Reveal";
-import { Chapter, Container, CTA } from "@/components/ui";
+import { Container, CTA } from "@/components/ui";
 import { journey } from "@/content/journey";
 import { results } from "@/content/results";
 
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Mackonner Dy's journey from the community courts of British Columbia to the professional pickleball world stage — plus results and rankings.",
+    "Mackonner Dy's journey from the community courts of British Columbia to the professional pickleball world stage, plus his results and rankings.",
   alternates: { canonical: "/about" },
 };
+
+// Group tournaments by year ("Apr 2026" -> "2026"). A Map keeps the newest-first
+// order of data.json; a plain object would sort the year keys ascending.
+type Tournament = (typeof results.tournaments)[number];
+const byYear = new Map<string, Tournament[]>();
+for (const t of results.tournaments) {
+  const year = t.date.slice(-4);
+  byYear.set(year, [...(byYear.get(year) ?? []), t]);
+}
 
 export default function AboutPage() {
   return (
     <>
-      {/* ---------- PAGE HEADER ---------- */}
-      <PageHeader
-        eyebrow={journey.eyebrow}
-        title={journey.title}
-        lede={journey.lede}
-        watermark="Journey"
-        edgeLabel="The Making of a Champion"
-      />
+      <PageHeader title={journey.title} lede={journey.lede} />
 
-      {/* ---------- 01 · PHASE CARDS (staggered) ---------- */}
-      <section className="relative z-10 overflow-x-clip border-t border-ink/10 bg-paper tex-warm">
-        <Container className="py-14 md:py-20">
-          <Chapter index="01" title="Origins" />
-          <div className="mt-12 grid gap-x-10 gap-y-14 md:grid-cols-3">
-            {journey.phases.map((phase, i) => {
-              // descending staircase offset for an editorial, asymmetric feel
-              const offset = ["md:mt-0", "md:mt-16", "md:mt-32"][i] ?? "md:mt-0";
-              return (
-                <Reveal
-                  key={phase.tag}
-                  delay={i * 120}
-                  as="article"
-                  className={`group flex flex-col ${offset}`}
-                >
-                  <div className="relative aspect-[4/5] overflow-hidden">
-                    {phase.image ? (
-                      <Image
-                        src={phase.image}
-                        alt={phase.title}
-                        fill
-                        sizes="(min-width: 768px) 33vw, 100vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-105"
-                      />
-                    ) : (
-                      <Placeholder
-                        label={phase.tag}
-                        tone="dark"
-                        className="h-full w-full transition-transform duration-700 group-hover:scale-105"
-                      />
-                    )}
-                    <span
-                      aria-hidden
-                      className="pointer-events-none absolute -bottom-2 left-3 select-none font-display text-6xl leading-none text-outline text-paper/70"
-                    >
-                      0{i + 1}
-                    </span>
-                  </div>
-                  <p className="eyebrow mt-5 text-gold">{phase.tag}</p>
-                  <h2 className="mt-3 font-display text-xl leading-tight text-ink">
-                    {phase.title}
-                  </h2>
-                  <p className="mt-3 text-sm leading-relaxed text-ink/70">
-                    {phase.body}
-                  </p>
-                </Reveal>
-              );
-            })}
-          </div>
+      {/* ---------- ORIGINS ---------- */}
+      <section className="pb-24 md:pb-32">
+        <Container className="grid gap-14 md:grid-cols-3 md:gap-8">
+          {journey.phases.map((phase, i) => (
+            <article key={phase.title}>
+              <div className="relative aspect-[4/5] overflow-hidden bg-tone">
+                {phase.image ? (
+                  <Image
+                    src={phase.image}
+                    alt={phase.title}
+                    fill
+                    sizes="(min-width: 768px) 33vw, 100vw"
+                    loading={i === 0 ? "eager" : "lazy"}
+                    className="object-cover"
+                  />
+                ) : (
+                  <Placeholder label={phase.tag} className="h-full w-full" />
+                )}
+              </div>
+              <h2 className="mt-6 font-semibold leading-snug">{phase.title}</h2>
+              <p className="mt-3">{phase.body}</p>
+            </article>
+          ))}
         </Container>
       </section>
 
-      {/* ---------- 02 · PULL QUOTE ---------- */}
-      <section className="relative z-10 border-t border-ink/10 bg-paper tex-warm">
-        <Container className="py-14 md:py-16">
-          <Chapter index="02" title="In His Words" />
-          <Reveal className="mx-auto mt-8 max-w-4xl text-center">
-            <span className="font-display text-5xl leading-none text-gold">“</span>
-            <p className="display-lg -mt-5 text-ink">{journey.pullQuote}</p>
-          </Reveal>
+      {/* ---------- PULL QUOTE ---------- */}
+      <section className="bg-tone">
+        <Container className="py-20 md:py-28">
+          <blockquote className="lead max-w-4xl">“{journey.pullQuote}”</blockquote>
         </Container>
       </section>
 
-      {/* ---------- 03 · NARRATIVE CHAPTERS (alternating) ---------- */}
-      <section className="relative z-10 overflow-x-clip border-t border-ink/10 bg-paper tex-warm">
-        <Container className="py-14 md:py-20">
-          <Chapter index="03" title="The Climb" />
-          <div className="mt-12 flex flex-col gap-12 md:gap-16">
-            {journey.chapters.map((c, i) => {
-              const flip = i % 2 === 1;
-              return (
-                <Reveal
-                  key={c.heading}
-                  delay={i * 80}
-                  className="grid items-start gap-6 md:grid-cols-12"
-                >
-                  {/* oversized outlined index */}
-                  <div
-                    className={`relative md:col-span-2 ${
-                      flip ? "md:order-2 md:col-start-11" : ""
-                    }`}
-                  >
-                    <span
-                      aria-hidden
-                      className="select-none font-display text-6xl leading-none text-outline text-gold opacity-60 md:text-7xl"
-                    >
-                      0{i + 1}
-                    </span>
-                  </div>
-                  <div
-                    className={`md:col-span-7 ${
-                      flip
-                        ? "md:order-1 md:col-start-2 md:text-right"
-                        : "md:col-start-4"
-                    }`}
-                  >
-                    <h3 className="display-lg text-ink">{c.heading}</h3>
-                    <p
-                      className={`mt-5 text-base leading-relaxed text-ink/75 ${
-                        flip ? "md:ml-auto" : ""
-                      } md:max-w-xl`}
-                    >
-                      {c.body}
-                    </p>
-                  </div>
-                </Reveal>
-              );
-            })}
-          </div>
+      {/* ---------- THE CLIMB ---------- */}
+      <section className="py-24 md:py-32">
+        <Container className="space-y-16">
+          {journey.chapters.map((c) => (
+            <div key={c.heading} className="grid gap-5 md:grid-cols-[5fr_7fr] md:gap-16">
+              <h2 className="h2">{c.heading}</h2>
+              <p className="max-w-[60ch]">{c.body}</p>
+            </div>
+          ))}
         </Container>
       </section>
 
-      {/* ---------- 04 · RESULTS & RANKINGS ---------- */}
-      <section
-        id="results"
-        className="relative z-10 scroll-mt-24 border-t border-ink/10 bg-paper tex-warm"
-      >
-        <Container className="py-14 md:py-20">
-          <Chapter index="04" title={results.eyebrow} />
-          <Reveal>
-            <h2 className="display-lg mt-8 text-ink">{results.title}</h2>
-          </Reveal>
+      {/* ---------- RESULTS & RANKINGS ---------- */}
+      <section id="results" className="scroll-mt-24 pb-24 md:pb-32">
+        <Container>
+          <h2 className="display">{results.title}</h2>
 
-          {/* Ranking highlights */}
-          <Reveal delay={100} className="mt-12 grid gap-px overflow-hidden border border-ink/10 bg-ink/10 sm:grid-cols-3">
+          <div className="mt-12 grid grid-cols-2 gap-2 lg:grid-cols-4">
             {results.rankings.map((r) => (
-              <div key={r.label} className="bg-paper-bright/70 p-7">
-                <p className="font-display text-3xl text-ink">{r.value}</p>
-                <p className="mt-2 text-sm text-ink/60">{r.label}</p>
+              <div key={r.label} className="bg-tone p-6">
+                <p className="h2">{r.value}</p>
+                <p className="label mt-3 text-muted">{r.label}</p>
               </div>
             ))}
-          </Reveal>
+          </div>
 
-          {/* Tournament table */}
-          <Reveal delay={160} className="mt-12">
-            <div className="overflow-x-auto">
-              <table className="w-full border-collapse text-left">
-                <thead>
-                  <tr className="border-b border-ink/20">
-                    {["Event", "Discipline", "Location", "Date", "Result"].map(
-                      (h) => (
-                        <th
-                          key={h}
-                          className="eyebrow whitespace-nowrap py-4 pr-6 text-ink/45"
-                        >
-                          {h}
-                        </th>
-                      )
-                    )}
-                  </tr>
-                </thead>
-                <tbody>
-                  {results.tournaments.map((t) => (
-                    <tr
-                      key={`${t.event}-${t.surface}`}
-                      className="border-b border-ink/10 transition-colors hover:bg-ink/[0.03]"
+          <div className="mt-16 overflow-x-auto">
+            <table className="w-full border-collapse text-left sm:min-w-[44rem]">
+              <thead>
+                <tr className="label text-muted">
+                  {["Event", "Discipline", "Location", "Date", "Result"].map((h) => (
+                    <th
+                      key={h}
+                      scope="col"
+                      // phones keep Event, Date and Result; discipline moves under the event
+                      className={`pb-2 pr-6 font-normal ${
+                        h === "Discipline" || h === "Location" ? "hidden sm:table-cell" : ""
+                      }`}
                     >
-                      <td className="py-4 pr-6 font-display text-lg text-ink">
+                      {h}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              {[...byYear].map(([year, rows]) => (
+                <tbody key={year}>
+                  <tr>
+                    <th colSpan={5} scope="rowgroup" className="h2 pb-3 pt-10">
+                      {year}
+                    </th>
+                  </tr>
+                  {rows.map((t) => (
+                    <tr key={`${t.event}-${t.surface}`} className="transition-colors hover:bg-tone">
+                      <td className="py-2.5 pr-6">
                         {t.event}
+                        <span className="block text-muted sm:hidden">{t.surface}</span>
+                        <span className="block text-muted sm:hidden">{t.location}</span>
                       </td>
-                      <td className="py-4 pr-6 text-sm text-ink/60">
-                        {t.surface}
-                      </td>
-                      <td className="py-4 pr-6 text-sm text-ink/60">
-                        {t.location}
-                      </td>
-                      <td className="py-4 pr-6 text-sm text-ink/60">{t.date}</td>
-                      <td className="py-4 pr-6">
-                        <span className="bg-gold/15 px-3 py-1 text-sm font-semibold text-gold">
-                          {t.result}
-                        </span>
+                      <td className="hidden py-2.5 pr-6 text-muted sm:table-cell">{t.surface}</td>
+                      <td className="hidden py-2.5 pr-6 text-muted sm:table-cell">{t.location}</td>
+                      <td className="label whitespace-nowrap py-2.5 pr-6 text-muted">{t.date}</td>
+                      <td className="label py-2.5">
+                        <span className={t.result === "Gold" ? "mark" : ""}>{t.result}</span>
                       </td>
                     </tr>
                   ))}
                 </tbody>
-              </table>
-            </div>
-            <p className="mt-6 text-xs italic text-ink/40">{results.note}</p>
-          </Reveal>
+              ))}
+            </table>
+          </div>
+          <p className="label mt-8 text-muted">{results.note}</p>
 
-          <Reveal delay={220} className="mt-12">
-            <CTA href="/contact" variant="solid">
-              Work With Mackonner
-            </CTA>
-          </Reveal>
+          <CTA href="/contact" className="mt-10">
+            Work With Mackonner
+          </CTA>
         </Container>
       </section>
     </>

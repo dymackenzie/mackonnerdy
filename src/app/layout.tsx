@@ -1,22 +1,21 @@
 import type { Metadata, Viewport } from "next";
-import { Space_Mono, JetBrains_Mono } from "next/font/google";
+import { Archivo, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
-import { CustomCursor } from "@/components/CustomCursor";
 import { site } from "@/content/site";
 import { personJsonLd } from "@/lib/seo";
 
-// Blocky, technical mono for headlines; clean mono for body — sportswear/brutalist.
-const displayMono = Space_Mono({
-  variable: "--font-display-mono",
+// Archivo's width axis gives the condensed headings and the normal reading text from one family.
+const archivo = Archivo({
+  variable: "--font-archivo",
   subsets: ["latin"],
-  weight: ["400", "700"],
+  axes: ["wdth"],
   display: "swap",
 });
 
-const bodyMono = JetBrains_Mono({
-  variable: "--font-body-mono",
+const jetbrains = JetBrains_Mono({
+  variable: "--font-jetbrains",
   subsets: ["latin"],
   display: "swap",
 });
@@ -30,7 +29,7 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
   title: {
-    default: `${site.name} — ${site.role}`,
+    default: `${site.name} · ${site.role}`,
     template: `%s · ${site.name}`,
   },
   description: site.description,
@@ -45,7 +44,7 @@ export const metadata: Metadata = {
     "Canadian pickleball champion",
   ],
   openGraph: {
-    title: `${site.name} — ${site.role}`,
+    title: `${site.name} · ${site.role}`,
     description: site.description,
     type: "website",
     locale: "en_CA",
@@ -53,7 +52,7 @@ export const metadata: Metadata = {
   },
   twitter: {
     card: "summary_large_image",
-    title: `${site.name} — ${site.role}`,
+    title: `${site.name} · ${site.role}`,
     description: site.description,
   },
 };
@@ -64,16 +63,17 @@ export default function RootLayout({
   return (
     <html
       lang="en"
-      className={`${displayMono.variable} ${bodyMono.variable} h-full antialiased`}
+      // lets Next turn off smooth scrolling while it jumps to the top on navigation
+      data-scroll-behavior="smooth"
+      className={`${archivo.variable} ${jetbrains.variable} h-full antialiased`}
     >
       <body className="relative flex min-h-full flex-col">
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd()) }}
         />
-        <CustomCursor />
         <Header />
-        <main className="relative z-10 flex-1">{children}</main>
+        <main className="relative flex-1">{children}</main>
         <Footer />
       </body>
     </html>

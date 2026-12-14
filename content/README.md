@@ -68,6 +68,16 @@ Keep it short, muted, and looping — it's meant to be ambient, not loud.
 `"home" → "portrait"` sets the photo beside the intro paragraph. Set `"image"`
 to a `/media/...` path (or any image URL) and edit the `"caption"`.
 
+## The photo row and other photos
+
+- `"home" → "gallery"` is the row of photos you can drag sideways on the home
+  page. Each one has an `"image"` and a short `"caption"` shown under it.
+- `"home" → "bio" → "image"` is the photo beside the bio.
+- `"coaching" → "image"` is the wide photo on the Coaching page.
+
+The footer's big letters reuse the gallery and journey photos, so there's
+nothing extra to set there.
+
 ## Highlighting keywords in text
 
 Wrap any words in **double equals** to give them a gold highlighter swipe. This
@@ -90,7 +100,7 @@ then it falls back to showing the sponsor's name. Prefer transparent PNG or SVG.
 | Key in data.json | Page |
 | --- | --- |
 | `site`, `nav` | header, footer, everywhere |
-| `home` | Home (hero, stats, ticker, bio) |
+| `home` | Home (hero, stats, photo row, bio) |
 | `journey`, `results` | About |
 | `media`, `sponsors` | Media & Partners |
 | `coaching` | Coaching / Clinics |

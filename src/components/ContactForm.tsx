@@ -1,25 +1,61 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const inputBase =
-  "w-full rounded-none border-0 border-b border-ink/20 bg-transparent px-0 py-3 text-ink placeholder:text-ink/35 focus:border-ink focus:outline-none transition-colors";
+  "mt-2 w-full border-0 border-b border-ink/25 bg-transparent px-0 py-3 text-ink placeholder:text-muted transition-colors focus:border-ink focus:outline-none";
+
+type Status = "idle" | "sending" | "sent" | "error";
 
 /**
- * Netlify-Forms compatible (data-netlify). On Vercel it gracefully falls back
- * to a mailto: submission so the form still works without a backend.
+ * Netlify Forms. Netlify can't see forms rendered by Next.js, so the same fields live in
+ * public/__forms.html (keep them in sync) and we post to that static file. Without JS the
+ * form still posts there directly.
  */
 export function ContactForm({ to }: { to: string }) {
   const [topic, setTopic] = useState("Sponsorship");
+  const [status, setStatus] = useState<Status>("idle");
+  const sentRef = useRef<HTMLParagraphElement>(null);
+
+  // the form collapses into one line, so bring the thank-you into view and announce it
+  useEffect(() => {
+    if (status !== "sent") return;
+    sentRef.current?.scrollIntoView({ block: "center" });
+    sentRef.current?.focus({ preventScroll: true });
+  }, [status]);
+
+  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault();
+    const data = new FormData(e.currentTarget);
+    setStatus("sending");
+    try {
+      const res = await fetch("/__forms.html", {
+        method: "POST",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams([...data].map(([k, v]) => [k, String(v)])).toString(),
+      });
+      if (!res.ok) throw new Error(`form post failed: ${res.status}`);
+      setStatus("sent");
+    } catch {
+      setStatus("error");
+    }
+  }
+
+  if (status === "sent") {
+    return (
+      <p ref={sentRef} role="status" tabIndex={-1} className="lead outline-none">
+        Thanks! Your message was sent.
+      </p>
+    );
+  }
 
   return (
     <form
       name="contact"
       method="POST"
-      data-netlify="true"
-      netlify-honeypot="bot-field"
-      action={`mailto:${to}`}
-      className="grid gap-7"
+      action="/__forms.html"
+      onSubmit={onSubmit}
+      className="grid gap-8"
     >
       <input type="hidden" name="form-name" value="contact" />
       <p className="hidden">
@@ -28,35 +64,34 @@ export function ContactForm({ to }: { to: string }) {
         </label>
       </p>
 
-      <div className="grid gap-7 sm:grid-cols-2">
+      <div className="grid gap-8 sm:grid-cols-2">
         <label className="block">
-          <span className="eyebrow text-ink/50">Name</span>
-          <input name="name" required className={`${inputBase} mt-2`} placeholder="Your name" />
+          <span className="label text-muted">Name</span>
+          <input name="name" required className={inputBase} placeholder="Your name" />
         </label>
         <label className="block">
-          <span className="eyebrow text-ink/50">Email</span>
+          <span className="label text-muted">Email</span>
           <input
             type="email"
             name="email"
             required
-            className={`${inputBase} mt-2`}
+            className={inputBase}
             placeholder="you@email.com"
           />
         </label>
       </div>
 
-      <label className="block">
-        <span className="eyebrow text-ink/50">Inquiry</span>
+      <fieldset>
+        <legend className="label text-muted">Inquiry</legend>
         <div className="mt-3 flex flex-wrap gap-2">
           {["Sponsorship", "Coaching", "Clinic / Appearance", "Media"].map((t) => (
             <button
               key={t}
               type="button"
+              aria-pressed={topic === t}
               onClick={() => setTopic(t)}
-              className={`rounded-full border px-4 py-2 text-sm transition-colors ${
-                topic === t
-                  ? "border-ink bg-ink text-paper-bright"
-                  : "border-ink/20 text-ink/70 hover:border-ink/50"
+              className={`px-4 py-2 text-[15px] transition-colors ${
+                topic === t ? "bg-ink text-paper" : "bg-paper text-ink hover:bg-paper/60"
               }`}
             >
               {t}
@@ -64,27 +99,33 @@ export function ContactForm({ to }: { to: string }) {
           ))}
         </div>
         <input type="hidden" name="topic" value={topic} />
-      </label>
+      </fieldset>
 
       <label className="block">
-        <span className="eyebrow text-ink/50">Message</span>
+        <span className="label text-muted">Message</span>
         <textarea
           name="message"
           required
           rows={5}
-          className={`${inputBase} mt-2 resize-none`}
+          className={`${inputBase} resize-none`}
           placeholder="Tell Mackonner about your brand, event, or request…"
         />
       </label>
 
-      <button
-        type="submit"
-        className="group inline-flex w-fit items-center gap-2.5 bg-ink px-7 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-paper-bright transition-all duration-300 hover:gap-3.5"
-      >
-        <span className="h-1.5 w-1.5 shrink-0 bg-volt" aria-hidden />
-        Send Message
-        <span className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
-      </button>
+      <div>
+        <button type="submit" disabled={status === "sending"} className="btn w-fit disabled:opacity-60">
+          {status === "sending" ? "Sending…" : "Send Message"}
+        </button>
+        {status === "error" && (
+          <p role="alert" className="mt-4">
+            That didn&apos;t send. Please email{" "}
+            <a href={`mailto:${to}`} className="link">
+              {to}
+            </a>{" "}
+            instead.
+          </p>
+        )}
+      </div>
     </form>
   );
 }

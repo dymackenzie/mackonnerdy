@@ -8,15 +8,14 @@ type Props = {
 };
 
 /**
- * Horizontal scroll rail with pointer drag-to-scroll, vertical-wheel→horizontal,
- * and prev/next arrow buttons, since the scrollbar is hidden site-wide and a plain
- * mouse can't otherwise pan a horizontal overflow container. Pair the inner scroll
- * element with the `.scroll-x` class (flex + overflow-x).
+ * Full-width horizontal scroll rail with pointer drag-to-scroll and prev/next arrow
+ * buttons, since the scrollbar is hidden site-wide and a plain mouse can't otherwise
+ * pan a horizontal overflow container. The first item lines up with <Container>.
  *
  * - Drag: click-and-drag pans the rail; a real drag suppresses the click so cards
  *   don't open mid-swipe. Touch keeps native momentum scrolling (we don't capture it).
- * - Wheel: a vertical wheel pans horizontally, but only while the rail can still
- *   scroll that way — at either edge we release so the page keeps scrolling.
+ * - Wheel: left alone, so a vertical wheel always scrolls the page. Trackpads still
+ *   swipe sideways natively.
  * - Arrows: desktop-only (touch users swipe); each auto-hides at its edge and
  *   scrolls by ~85% of the visible width.
  */
@@ -68,6 +67,8 @@ export function Rail({ className = "", children }: Props) {
         drag.current.moved = true;
         el.setPointerCapture(e.pointerId);
         el.style.cursor = "grabbing";
+        // snapping fights every scrollLeft write, so pause it while dragging
+        el.style.scrollSnapType = "none";
       }
       el.scrollLeft = drag.current.startLeft - dx;
     }
@@ -81,6 +82,7 @@ export function Rail({ className = "", children }: Props) {
     }
     drag.current.active = false;
     el.style.cursor = "";
+    el.style.scrollSnapType = "";
   };
 
   // Suppress the click that follows a real drag so a card doesn't open mid-swipe.
@@ -92,34 +94,23 @@ export function Rail({ className = "", children }: Props) {
     }
   };
 
-  const onWheel = (e: React.WheelEvent) => {
-    const el = ref.current;
-    if (!el) return;
-    // Trackpad horizontal gestures already work; only translate vertical wheels.
-    if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return;
-    const max = el.scrollWidth - el.clientWidth;
-    const atStart = el.scrollLeft <= 0;
-    const atEnd = el.scrollLeft >= max - 1;
-    // Release to the page at the edges instead of trapping the scroll.
-    if ((e.deltaY < 0 && atStart) || (e.deltaY > 0 && atEnd)) return;
-    e.preventDefault();
-    el.scrollLeft += e.deltaY;
-  };
-
   return (
-    <div className="relative mx-auto w-full max-w-6xl">
+    <div className="relative w-full">
       <RailArrow side="prev" show={showPrev} onClick={() => scrollBy(-1)} />
       <RailArrow side="next" show={showNext} onClick={() => scrollBy(1)} />
       <div
         ref={ref}
-        className={`scroll-x ${className}`}
+        // padding matches <Container> so the first item lines up with the page;
+        // scroll-padding makes snapping respect it instead of pulling items to the edge
+        className={`scroll-x px-6 scroll-px-6 sm:px-8 sm:scroll-px-8 xl:px-[calc((100%_-_80rem)/2_+_2rem)] xl:scroll-px-[calc((100%_-_80rem)/2_+_2rem)] ${className}`}
         onScroll={update}
         onPointerDown={onPointerDown}
         onPointerMove={onPointerMove}
         onPointerUp={endDrag}
         onPointerCancel={endDrag}
         onClickCapture={onClickCapture}
-        onWheel={onWheel}
+        // stop the browser's own image/link drag from fighting the pan
+        onDragStart={(e) => e.preventDefault()}
       >
         {children}
       </div>
@@ -143,8 +134,8 @@ function RailArrow({
       aria-label={isPrev ? "Scroll left" : "Scroll right"}
       onClick={onClick}
       tabIndex={show ? 0 : -1}
-      className={`absolute top-[42%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center border border-ink/15 bg-paper-bright text-ink shadow-sm transition-all duration-200 hover:bg-ink hover:text-paper-bright sm:flex ${
-        isPrev ? "left-2" : "right-2"
+      className={`absolute top-[40%] z-20 hidden h-11 w-11 -translate-y-1/2 items-center justify-center bg-ink text-paper transition-colors duration-200 hover:bg-volt hover:text-ink sm:flex ${
+        isPrev ? "left-3" : "right-3"
       } ${show ? "opacity-100" : "pointer-events-none opacity-0"}`}
     >
       <svg

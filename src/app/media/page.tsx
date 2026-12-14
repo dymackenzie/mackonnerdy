@@ -4,9 +4,8 @@ import { MediaThumb } from "@/components/MediaThumb";
 import { PageHeader } from "@/components/PageHeader";
 import { Placeholder } from "@/components/Placeholder";
 import { Rail } from "@/components/Rail";
-import { Reveal } from "@/components/Reveal";
 import { SponsorLogo } from "@/components/SponsorLogo";
-import { Chapter, Container, CTA } from "@/components/ui";
+import { Container, CTA } from "@/components/ui";
 import { media } from "@/content/media";
 import { sponsors } from "@/content/sponsors";
 import { team } from "@/content/team";
@@ -24,7 +23,7 @@ const featuredPress = media.press[0];
 const pressRail = [
   ...media.press.slice(1).map((p) => ({
     title: p.title,
-    meta: "Press",
+    meta: undefined as string | undefined,
     href: p.href,
     image: p.image as string | undefined,
   })),
@@ -42,157 +41,92 @@ const ALL_PRESS_HREF =
 export default function MediaPage() {
   return (
     <>
-      {/* ---------- HEADER ---------- */}
-      <PageHeader
-        eyebrow={media.eyebrow}
-        title={media.title}
-        watermark="Press"
-        edgeLabel="Media & Partners"
-      />
+      <PageHeader title={media.title} />
 
-      {/* ---------- 01 · FEATURED VIDEO ---------- */}
-      <section className="relative z-10 border-t border-ink/10 bg-paper tex-warm">
-        <Container className="py-12 md:py-16">
-          <Chapter index="01" title="Featured Video" />
-          <Reveal className="mt-8">
-            <a
-              href={media.highlight.href}
-              target="_blank"
-              rel="noreferrer"
-              className="group block"
-            >
-              <div className="relative aspect-video overflow-hidden border border-ink/15 bg-ink">
-                <MediaThumb
-                  poster={media.highlight.poster}
-                  href={media.highlight.href}
-                  label="Match Highlight"
-                  tone="dark"
-                  className="h-full w-full transition-transform duration-700 group-hover:scale-[1.03]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/85 via-ink/10 to-transparent" />
-                <span className="absolute left-5 top-5 flex h-12 w-12 items-center justify-center bg-volt text-ink transition-transform duration-300 group-hover:scale-110">
-                  <span className="ml-0.5 text-lg">▶</span>
-                </span>
-                <div className="absolute inset-x-0 bottom-0 p-5 md:p-7">
-                  <p className="eyebrow text-volt">{media.highlight.label}</p>
-                  <p className="mt-2 max-w-3xl font-display text-base uppercase leading-tight text-paper-bright sm:text-xl">
-                    {media.highlight.title}
-                  </p>
-                </div>
-              </div>
-            </a>
-          </Reveal>
+      {/* ---------- FEATURED VIDEO ---------- */}
+      <section className="pb-20 md:pb-28">
+        <Container>
+          <a href={media.highlight.href} target="_blank" rel="noreferrer" className="group block">
+            <div className="relative aspect-video overflow-hidden bg-ink">
+              <MediaThumb
+                poster={media.highlight.poster}
+                href={media.highlight.href}
+                label={media.highlight.label}
+                tone="dark"
+                className="h-full w-full transition-transform duration-700 group-hover:scale-[1.02]"
+              />
+            </div>
+            <p className="mt-4 max-w-3xl font-medium">{media.highlight.title}</p>
+            <p className="label mt-1 text-muted">{media.highlight.label}</p>
+          </a>
         </Container>
       </section>
 
-      {/* ---------- 02 · FEATURED PRESS ---------- */}
-      <section className="relative z-10 border-t border-ink/10 bg-paper tex-warm">
-        <Container className="py-12 md:py-16">
-          <Chapter index="02" title="Featured Press" />
-          <Reveal className="mt-8">
-            <a
-              href={featuredPress.href}
-              target="_blank"
-              rel="noreferrer"
-              className="group grid items-stretch gap-px border border-ink/15 bg-ink/15 md:grid-cols-2"
-            >
-              <div className="relative aspect-[16/10] overflow-hidden bg-ink md:aspect-auto">
-                <MediaThumb
-                  poster={featuredPress.image}
-                  label="Press"
-                  tone="warm"
-                  className="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-[1.03]"
-                />
-              </div>
-              <div className="flex flex-col justify-between gap-6 bg-paper-bright p-6 md:p-9">
-                <p className="eyebrow text-gold">Press · Feature</p>
-                <h2 className="font-display text-xl uppercase leading-[1.1] text-ink sm:text-2xl">
-                  {featuredPress.title}
-                </h2>
-                <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-ink transition-colors group-hover:text-gold">
-                  Read the story
-                  <span className="transition-transform duration-300 group-hover:translate-x-1">
-                    →
-                  </span>
-                </span>
-              </div>
-            </a>
-          </Reveal>
+      {/* ---------- FEATURED PRESS ---------- */}
+      <section className="pb-20 md:pb-28">
+        <Container>
+          <a
+            href={featuredPress.href}
+            target="_blank"
+            rel="noreferrer"
+            className="group grid items-center gap-8 md:grid-cols-2 md:gap-12"
+          >
+            <div className="relative aspect-[16/10] overflow-hidden bg-tone">
+              <MediaThumb
+                poster={featuredPress.image}
+                label="Press"
+                tone="warm"
+                className="absolute inset-0 h-full w-full transition-transform duration-700 group-hover:scale-[1.02]"
+              />
+            </div>
+            <div>
+              <h2 className="lead">{featuredPress.title}</h2>
+              <span className="link mt-6 inline-block text-[15px] font-medium">
+                Read the story
+              </span>
+            </div>
+          </a>
         </Container>
       </section>
 
-      {/* ---------- 03 · VIDEO RAIL (vertical cards, horizontal scroll) ---------- */}
-      <section className="relative z-10 border-t border-ink/10 bg-paper tex-warm">
-        <Container className="py-12 md:py-16">
-          <Chapter index="03" title="Latest Videos" />
-          <Reveal className="mt-8 flex items-end justify-between gap-4">
-            <h2 className="font-display text-xl uppercase text-ink sm:text-2xl">
-              Watch Mackonner Play
-            </h2>
-            <span className="hidden text-xs uppercase tracking-[0.18em] text-ink/40 sm:block">
-              Drag / Scroll →
-            </span>
-          </Reveal>
+      {/* ---------- VIDEO RAIL ---------- */}
+      <section className="pb-20 md:pb-28">
+        <Container>
+          <h2 className="h2">Watch Mackonner Play</h2>
         </Container>
-
-        {/* centered rail */}
-        <Rail className="cursor-grab gap-3 px-6 pb-12 select-none sm:px-8">
+        <Rail className="mt-8 cursor-grab select-none gap-3">
           {media.videos.map((v, i) => (
             <a
               key={`${v.title}-${i}`}
               href={v.href}
               target="_blank"
               rel="noreferrer"
-              className="group relative block w-[64vw] max-w-[280px] sm:w-[250px]"
+              className="group block w-[64vw] max-w-[260px] sm:w-[240px]"
             >
-              <div className="relative aspect-[9/16] overflow-hidden border border-ink/10 bg-ink">
+              <div className="relative aspect-[9/16] overflow-hidden bg-ink">
                 <MediaThumb
                   poster={v.image}
                   href={v.href}
                   label={v.title}
                   tone="dark"
-                  className="h-full w-full transition-transform duration-700 group-hover:scale-105"
+                  className="h-full w-full transition-transform duration-700 group-hover:scale-[1.03]"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/15 to-ink/10 opacity-90" />
-                <span className="absolute right-3 top-3 flex h-9 w-9 items-center justify-center bg-volt text-ink opacity-0 transition-opacity duration-300 group-hover:opacity-100">
-                  <span className="ml-0.5 text-sm">▶</span>
-                </span>
-                <div className="absolute inset-x-0 bottom-0 translate-y-2 p-4 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100">
-                  <p className="eyebrow text-volt">Watch</p>
-                  <p className="mt-1 font-display text-sm uppercase leading-tight text-paper-bright">
-                    {v.title}
-                  </p>
-                </div>
-                {/* resting label (fades out on hover) */}
-                <p className="absolute inset-x-0 bottom-0 p-4 font-display text-sm uppercase leading-tight text-paper-bright transition-opacity duration-300 group-hover:opacity-0">
-                  {v.title}
-                </p>
               </div>
+              <p className="mt-3 text-[15px] leading-snug">{v.title}</p>
             </a>
           ))}
         </Rail>
       </section>
 
-      {/* ---------- 04 · PRESS RAIL (horizontal scroll + see all) ---------- */}
-      <section className="relative z-10 border-t border-ink/10 bg-paper tex-warm">
-        <Container className="py-12 md:py-16">
-          <Chapter index="04" title="In The News" />
-          <Reveal className="mt-8 flex items-end justify-between gap-4">
-            <h2 className="font-display text-xl uppercase text-ink sm:text-2xl">
-              Press &amp; Coverage
-            </h2>
-            <a
-              href={ALL_PRESS_HREF}
-              target="_blank"
-              rel="noreferrer"
-              className="border border-ink px-5 py-2.5 text-xs font-semibold uppercase tracking-[0.12em] text-ink transition-colors hover:bg-ink hover:text-paper-bright"
-            >
-              See All Press →
-            </a>
-          </Reveal>
+      {/* ---------- PRESS RAIL ---------- */}
+      <section className="pb-20 md:pb-28">
+        <Container className="flex flex-wrap items-end justify-between gap-4">
+          <h2 className="h2">Press &amp; Coverage</h2>
+          <a href={ALL_PRESS_HREF} target="_blank" rel="noreferrer" className="link text-[15px] font-medium">
+            See All Press
+          </a>
         </Container>
-
-        <Rail className="cursor-grab gap-4 px-6 pb-12 select-none sm:px-8">
+        <Rail className="mt-8 cursor-grab select-none gap-4">
           {pressRail.map((c, i) => (
             <a
               key={`${c.title}-${i}`}
@@ -201,164 +135,110 @@ export default function MediaPage() {
               rel="noreferrer"
               className="group block w-[78vw] max-w-[340px] sm:w-[330px]"
             >
-              <div className="relative aspect-[16/10] overflow-hidden border border-ink/15 bg-ink">
+              <div className="relative aspect-[16/10] overflow-hidden bg-tone">
                 {c.image ? (
                   <MediaThumb
                     poster={c.image}
                     label={c.title}
                     tone="warm"
-                    className="h-full w-full transition-transform duration-700 group-hover:scale-105"
+                    className="h-full w-full transition-transform duration-700 group-hover:scale-[1.03]"
                   />
                 ) : (
-                  <Placeholder label={c.meta} tone="warm" className="h-full w-full" />
+                  <Placeholder label="Press" tone="warm" className="h-full w-full" />
                 )}
               </div>
-              <p className="eyebrow mt-3 text-gold">{c.meta}</p>
-              <p className="mt-1 font-display text-sm uppercase leading-tight text-ink transition-colors group-hover:text-gold">
-                {c.title}
-              </p>
+              <p className="mt-3 text-[15px] leading-snug">{c.title}</p>
+              {c.meta && <p className="label mt-1 text-muted">{c.meta}</p>}
             </a>
           ))}
         </Rail>
       </section>
 
-      {/* ---------- 05 · THE TEAM ---------- */}
-      <section className="relative z-10 overflow-x-clip border-t border-ink/10 bg-paper tex-warm">
-        <Container className="py-10 md:py-14">
-          <Chapter index="05" title={team.eyebrow} />
-          <Reveal className="mt-6">
-            <h2 className="font-display text-2xl uppercase leading-tight text-ink sm:text-3xl">
-              {team.title}
-            </h2>
-            <p className="mt-3 max-w-xl text-sm text-ink/70">{team.lede}</p>
-          </Reveal>
+      {/* ---------- THE TEAM ---------- */}
+      <section className="pb-20 md:pb-28">
+        <Container>
+          <h2 className="h2">{team.title}</h2>
+          <p className="mt-4 max-w-xl text-muted">{team.lede}</p>
 
-          <div className="mt-8 grid max-w-2xl gap-x-5 gap-y-6 sm:grid-cols-3">
-            {team.members.map((m, i) => (
-              <Reveal
-                key={m.name}
-                delay={i * 100}
-                as="article"
-                className="group flex flex-col"
-              >
-                <div className="relative aspect-square overflow-hidden border border-ink/10 bg-ink">
+          <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-8 sm:grid-cols-3 lg:grid-cols-4">
+            {team.members.map((m) => (
+              <article key={m.name}>
+                <div className="relative aspect-square overflow-hidden bg-tone">
                   {m.image ? (
                     <Image
                       src={m.image}
                       alt={m.name}
                       fill
-                      sizes="(min-width: 640px) 220px, 100vw"
+                      sizes="(min-width: 1024px) 300px, (min-width: 640px) 33vw, 50vw"
                       style={{ objectPosition: m.focus ?? "center" }}
-                      className="object-cover transition-transform duration-700 group-hover:scale-105"
+                      className="object-cover"
                     />
                   ) : (
-                    <Placeholder
-                      label={m.name}
-                      tone="dark"
-                      className="h-full w-full transition-transform duration-700 group-hover:scale-105"
-                    />
+                    <Placeholder label={m.name} className="h-full w-full" />
                   )}
-                  <span
-                    aria-hidden
-                    className="pointer-events-none absolute -bottom-1 left-2 select-none font-display text-4xl leading-none text-outline text-paper/70"
-                  >
-                    0{i + 1}
-                  </span>
                 </div>
-                <p className="eyebrow mt-3 text-gold">{m.role}</p>
-                <h3 className="mt-1 font-display text-base uppercase leading-tight text-ink">
-                  {m.name}
-                </h3>
-              </Reveal>
+                <h3 className="mt-3 font-semibold leading-snug">{m.name}</h3>
+                <p className="label mt-1 text-muted">{m.role}</p>
+              </article>
             ))}
           </div>
         </Container>
       </section>
 
-      {/* ---------- 06 · PARTNERS ---------- */}
-      <section
-        id="partners"
-        className="relative z-10 scroll-mt-24 border-t border-ink/10 bg-paper tex-warm"
-      >
-        <Container className="py-14 md:py-20">
-          <Chapter index="06" title={sponsors.eyebrow} />
-          <Reveal className="mt-8">
-            <h2 className="display-lg max-w-3xl text-ink">{sponsors.title}</h2>
-            <p className="mt-5 max-w-xl text-base text-ink/70">{sponsors.lede}</p>
-          </Reveal>
+      {/* ---------- PARTNERS ---------- */}
+      <section id="partners" className="scroll-mt-24 pb-24 md:pb-32">
+        <Container>
+          <h2 className="display max-w-4xl">{sponsors.title}</h2>
+          <p className="mt-6 max-w-xl text-muted">{sponsors.lede}</p>
 
           {/* current sponsors */}
-          <Reveal
-            delay={100}
-            className="mt-10 grid gap-px overflow-hidden border border-ink/10 bg-ink/10 sm:grid-cols-2 lg:grid-cols-4"
-          >
+          <div className="mt-12 grid grid-cols-2 gap-2 lg:grid-cols-4">
             {sponsors.current.map((s) => (
-              <div key={s.name} className="flex flex-col items-start gap-2 bg-paper-bright/70 p-6">
+              <div key={s.name} className="flex min-h-40 flex-col justify-between gap-8 bg-tone p-6">
                 <SponsorLogo
                   name={s.name}
                   logo={s.logo}
                   url={s.url}
-                  imgClassName="h-8 w-auto max-w-[11rem] object-contain"
-                  textClassName="font-display text-lg uppercase text-ink"
+                  imgClassName="h-12 w-auto max-w-[10rem] object-contain"
+                  textClassName="cond text-2xl"
                 />
-                <p className="eyebrow text-gold">{s.note}</p>
+                <p className="label text-muted">{s.note}</p>
               </div>
             ))}
-          </Reveal>
-
-          {/* categories + opportunities */}
-          <div className="mt-12 grid gap-10 md:grid-cols-2">
-            <Reveal>
-              <h3 className="font-display text-lg uppercase text-ink">
-                Seeking Partners In
-              </h3>
-              <ul className="mt-5 flex flex-wrap gap-2">
-                {sponsors.categories.map((c) => (
-                  <li
-                    key={c}
-                    className="border border-ink/20 px-4 py-2 text-sm text-ink/75"
-                  >
-                    {c}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-            <Reveal delay={120}>
-              <h3 className="font-display text-lg uppercase text-ink">
-                Sponsorship Opportunities
-              </h3>
-              <ul className="mt-5 grid grid-cols-1 gap-x-8 gap-y-3 sm:grid-cols-2">
-                {sponsors.opportunities.map((o) => (
-                  <li key={o} className="flex items-center gap-3 text-sm text-ink/75">
-                    <span className="h-1.5 w-1.5 shrink-0 bg-volt" />
-                    {o}
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
           </div>
 
-          <Reveal delay={160} className="mt-12 border-t border-ink/15 pt-8">
-            <p className="text-ink/70">
-              For sponsorship opportunities please contact{" "}
-              <span className="text-ink">{site.sponsorshipContactName}</span> at{" "}
-              <a
-                href={`mailto:${site.sponsorshipEmail}`}
-                className="link-underline text-gold"
-              >
+          {/* categories + opportunities */}
+          <div className="mt-16 grid gap-10 md:grid-cols-2">
+            <div>
+              <h3 className="font-semibold">Seeking Partners In</h3>
+              <ul className="mt-4 space-y-1.5">
+                {sponsors.categories.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-semibold">Sponsorship Opportunities</h3>
+              <ul className="mt-4 grid gap-x-8 gap-y-1.5 sm:grid-cols-2">
+                {sponsors.opportunities.map((o) => (
+                  <li key={o}>{o}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+
+          <div className="mt-16">
+            <p className="max-w-xl">
+              For sponsorship opportunities please contact {site.sponsorshipContactName} at{" "}
+              <a href={`mailto:${site.sponsorshipEmail}`} className="link">
                 {site.sponsorshipEmail}
               </a>
               .
             </p>
-            <CTA
-              href={`mailto:${site.sponsorshipEmail}`}
-              external
-              variant="solid"
-              className="mt-7"
-            >
+            <CTA href={`mailto:${site.sponsorshipEmail}`} external className="mt-7">
               Partner With Mackonner
             </CTA>
-          </Reveal>
+          </div>
         </Container>
       </section>
     </>

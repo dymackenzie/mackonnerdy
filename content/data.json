@@ -40,7 +40,8 @@
       { "label": "Vancouver Owls", "meta": "CNPL" }
     ],
     "bio": {
-      "heading": "Grounded. Creative. Relentless.",
+      "heading": "The Player",
+      "image": "/media/press/IMG_3697.webp",
       "body": [
         "==National Champion in Men's Singles== and ranked ==Top 5 in Canada== in Men's Doubles (PPA Canada), with a ==global PPA ranking of 220==.",
         "Known for his ==athleticism, creativity, and quick hands==, he plays a dynamic, unpredictable style. He recently reached the ==Round of 16 at the 2026 PPA Texas Open==, showing he can compete at the highest level, and continues to develop as a member of the ==Vancouver Owls (CNPL)==.",
@@ -48,10 +49,17 @@
       ]
     },
     "stats": [
-      { "value": "220", "label": "Global PPA Ranking" },
+      { "value": "#1", "label": "Canadian Singles Champion" },
       { "value": "Top 5", "label": "Canada · Men's Doubles" },
-      { "value": "R16", "label": "2026 PPA Texas Open" },
-      { "value": "#1", "label": "Canadian Singles Champion" }
+      { "value": "220", "label": "Global PPA Ranking" },
+      { "value": "R16", "label": "2026 PPA Texas Open" }
+    ],
+    "gallery": [
+      { "image": "/media/journey/TEXAS001.webp", "caption": "PPA Texas Open" },
+      { "image": "/media/journey/PPA Hanoi 1.webp", "caption": "PPA Hanoi" },
+      { "image": "/media/press/IMG_3699.webp", "caption": "SM Active Hub" },
+      { "image": "/media/press/IMG_5903.webp", "caption": "Nationals" },
+      { "image": "/media/press/DSC_9831.webp", "caption": "SM City Bicutan" }
     ],
     "marquee": [
       "Canadian Singles National Champion",
@@ -71,13 +79,13 @@
         "tag": "The Beginning",
         "image": "/media/journey/KEN00412.webp",
         "title": "The Spark: Early Life and First Exposure",
-        "body": "Mackonner Dy's athletic story didn't start in a stadium, but in the community courts of British Columbia. His first exposure to pickleball was a moment of instant connection — while other kids focused on traditional team sports, Mackonner found a unique rhythm in the fast-paced, high-finesse world of the paddle. What began as a family pastime quickly transformed into an obsession."
+        "body": "Mackonner Dy's athletic story didn't start in a stadium, but in the community courts of British Columbia. His first exposure to pickleball was a moment of instant connection. While other kids focused on traditional team sports, Mackonner found a unique rhythm in the fast-paced, high-finesse world of the paddle. What began as a family pastime quickly transformed into an obsession."
       },
       {
         "tag": "Rising Through the Ranks",
         "image": "/media/journey/SUNSET_3.webp",
         "title": "Climbing the Ladder",
-        "body": "As his skills sharpened, so did his ambition. Mackonner began dominating local junior circuits, quickly outgrowing his age brackets. He traveled across Canada and the United States, earning a reputation as a 'court rat' — someone who lived and breathed the game. Each victory served as a stepping stone, proving his creativity and quick hands were world-class assets."
+        "body": "As his skills sharpened, so did his ambition. Mackonner began dominating local junior circuits, quickly outgrowing his age brackets. He traveled across Canada and the United States, earning a reputation as a 'court rat', someone who lived and breathed the game. Each victory served as a stepping stone, proving his creativity and quick hands were world-class assets."
       },
       {
         "tag": "The Pro Era",
@@ -89,15 +97,15 @@
     "chapters": [
       {
         "heading": "The Inner Game: Training and Mindset Shift",
-        "body": "Becoming a pro required more than just skill — it required a total evolution of mindset. Mackonner shifted his focus toward analytical training, recovery, and mental resilience. 'Compete With Faith' became more than a slogan; it became his operating system. By grounding his performance in his values, he found a new level of calm during intense tie-breakers."
+        "body": "Becoming a pro required more than just skill. It required a total evolution of mindset. Mackonner shifted his focus toward analytical training, recovery, and mental resilience. 'Compete With Faith' became more than a slogan; it became his operating system. By grounding his performance in his values, he found a new level of calm during intense tie-breakers."
       },
       {
         "heading": "The 1% Mindset: Training & Dedication",
-        "body": "Excellence isn't a singular act, but a series of habits. Mackonner's routine balances physical explosive power with deep tactical study. His philosophy centers on the '1% mindset' — the belief that small, incremental improvements every single day lead to insurmountable advantages over time."
+        "body": "Excellence isn't a singular act, but a series of habits. Mackonner's routine balances physical explosive power with deep tactical study. His philosophy centers on the '1% mindset': the belief that small improvements every day add up to a big advantage over time."
       },
       {
         "heading": "Beyond the Baseline",
-        "body": "Mackonner's journey is just beginning. As he transitions from a rising junior star to a mainstay on the professional world stage, his focus remains on continuous growth, technical mastery, and mental fortitude. He is not just playing for titles — he is playing to inspire the next generation through faith and purpose."
+        "body": "Mackonner's journey is just beginning. As he transitions from a rising junior star to a mainstay on the professional world stage, his focus remains on continuous growth, technical mastery, and mental fortitude. He is playing to inspire the next generation through faith and purpose."
       }
     ],
     "pullQuote": "Every match is an opportunity to play with purpose and prove that with dedication and faith, the ceiling doesn't exist."
@@ -110,26 +118,50 @@
       { "label": "PPA Global Ranking", "value": "220" },
       { "label": "Canada · Men's Doubles (PPA Canada)", "value": "Top 5" },
       { "label": "Canada · Men's Singles", "value": "National Champion" },
-      { "label": "CNPL — Vancouver Owls", "value": "Roster" }
+      { "label": "Vancouver Owls (CNPL)", "value": "Roster" }
     ],
     "tournaments": [
+      { "event": "2026 IG Wealth Management National Championship", "location": "Ontario, Canada", "date": "Aug 2026", "result": "Silver", "surface": "Men's Open Singles" },
+      { "event": "2026 IG Wealth Management National Championship", "location": "Ontario, Canada", "date": "Aug 2026", "result": "Gold", "surface": "Men's Singles, Provincial Team Competition" },
+      { "event": "Fraser Valley Open 2026", "location": "British Columbia, Canada", "date": "Aug 2026", "result": "Gold", "surface": "Men's 5.0 Doubles" },
+      { "event": "Fraser Valley Open 2026", "location": "British Columbia, Canada", "date": "Aug 2026", "result": "Bronze", "surface": "Mixed 5.0 Doubles" },
+      { "event": "2026 BC Provincial Championships", "location": "British Columbia, Canada", "date": "Jul 2026", "result": "Gold", "surface": "Men's Open Doubles" },
+      { "event": "2026 BC Provincial Championships", "location": "British Columbia, Canada", "date": "Jul 2026", "result": "Gold", "surface": "Mixed Open Doubles" },
+      { "event": "2026 BC Provincial Championships", "location": "British Columbia, Canada", "date": "Jul 2026", "result": "Silver", "surface": "Men's Open Singles" },
       { "event": "2026 APA - The Western Open", "location": "Alberta, Canada", "date": "Apr 2026", "result": "Gold", "surface": "Men's Open Singles & Doubles" },
+      { "event": "2026 APA - The Western Open", "location": "Alberta, Canada", "date": "Apr 2026", "result": "Gold", "surface": "Split Age Men's Open Doubles" },
+      { "event": "2026 APA - The Western Open", "location": "Alberta, Canada", "date": "Apr 2026", "result": "Silver", "surface": "Mixed Open Doubles" },
+      { "event": "2026 PPA Asia MB Hanoi Cup", "location": "Hanoi, Vietnam", "date": "Apr 2026", "result": "Gold", "surface": "Men's Doubles 18U" },
+      { "event": "2026 PPA Asia MB Hanoi Cup", "location": "Hanoi, Vietnam", "date": "Apr 2026", "result": "Bronze", "surface": "Mixed Doubles 18U" },
       { "event": "2026 Washington Open", "location": "Washington, USA", "date": "Mar 2026", "result": "Bronze", "surface": "Men's Open Doubles" },
       { "event": "PPA Texas Open", "location": "Texas, USA", "date": "Mar 2026", "result": "R16", "surface": "Men's Open Doubles" },
+      { "event": "2026 Armory MLK Tournament", "location": "Washington, USA", "date": "Jan 2026", "result": "Gold", "surface": "Mixed Open Doubles" },
       { "event": "2025 Side Out Slam", "location": "Washington, USA", "date": "Dec 2025", "result": "Bronze", "surface": "Men's Open Doubles" },
+      { "event": "2025 Lake Country Fall Brawl", "location": "British Columbia, Canada", "date": "Sep 2025", "result": "Silver", "surface": "Men's Open Singles" },
       { "event": "2025 Grip 'n Rip", "location": "British Columbia, Canada", "date": "Aug 2025", "result": "Gold", "surface": "Men's Open Doubles" },
       { "event": "2025 Myoflex Canadian National Championship", "location": "Manitoba, Canada", "date": "Aug 2025", "result": "Gold", "surface": "Men's Open Singles" },
+      { "event": "2025 Myoflex Canadian National Championship", "location": "Manitoba, Canada", "date": "Aug 2025", "result": "Bronze", "surface": "Men's 4.0+ Doubles" },
+      { "event": "2025 BC Provincial Championships", "location": "British Columbia, Canada", "date": "Jul 2025", "result": "Silver", "surface": "Men's 5.0+ Singles" },
+      { "event": "Kelowna Open 2025", "location": "British Columbia, Canada", "date": "Jul 2025", "result": "Silver", "surface": "Mixed 5.0 Doubles" },
       { "event": "2025 Douglas Park Charity Tournament", "location": "British Columbia, Canada", "date": "Jul 2025", "result": "Silver", "surface": "Men's Open Doubles" },
+      { "event": "2025 Douglas Park Charity Tournament", "location": "British Columbia, Canada", "date": "Jul 2025", "result": "Gold", "surface": "Men's 5.0 Singles" },
+      { "event": "2025 Douglas Park Charity Tournament", "location": "British Columbia, Canada", "date": "Jul 2025", "result": "Gold", "surface": "Mixed 4.5 Doubles" },
       { "event": "2025 Shake & Bake", "location": "British Columbia, Canada", "date": "Jun 2025", "result": "Gold", "surface": "Men's Open Doubles" },
+      { "event": "2025 Shake & Bake", "location": "British Columbia, Canada", "date": "Jun 2025", "result": "Bronze", "surface": "Men's 5.0 Singles" },
       { "event": "2024 ETC Pickleball Smash", "location": "British Columbia, Canada", "date": "Dec 2024", "result": "Silver", "surface": "Men's Open Doubles" },
+      { "event": "2024 ETC Pickleball Smash", "location": "British Columbia, Canada", "date": "Dec 2024", "result": "Gold", "surface": "Men's 5.0+ Singles" },
+      { "event": "2024 US Nationals", "location": "Arizona, USA", "date": "Nov 2024", "result": "Gold", "surface": "Junior U12-14" },
       { "event": "2024 Grip 'n Rip", "location": "British Columbia, Canada", "date": "Sep 2024", "result": "Gold", "surface": "Men's 4.5 Doubles" },
+      { "event": "2024 Grip 'n Rip", "location": "British Columbia, Canada", "date": "Sep 2024", "result": "Gold", "surface": "Men's 4.5 Singles" },
       { "event": "2024 Golden Ears Pickleball Club Summer Classic", "location": "British Columbia, Canada", "date": "Aug 2024", "result": "Gold", "surface": "Men's 4.0 Doubles" },
       { "event": "Fraser Valley Open 2024", "location": "British Columbia, Canada", "date": "Aug 2024", "result": "Silver", "surface": "Men's 4.5 Doubles" },
+      { "event": "Fraser Valley Open 2024", "location": "British Columbia, Canada", "date": "Aug 2024", "result": "Gold", "surface": "Mixed 4.0 Doubles" },
       { "event": "Mid-Summer Slam 2024", "location": "British Columbia, Canada", "date": "Jul 2024", "result": "Gold", "surface": "Men's 4.5 Doubles" },
+      { "event": "Mid-Summer Slam 2024", "location": "British Columbia, Canada", "date": "Jul 2024", "result": "Bronze", "surface": "Men's 4.5 Singles" },
       { "event": "2024 Douglas Park Charity Tournament", "location": "British Columbia, Canada", "date": "Jul 2024", "result": "Gold", "surface": "Men's 4.0 Doubles" },
       { "event": "WRC Canada Day Classic", "location": "British Columbia, Canada", "date": "Jun 2024", "result": "Gold", "surface": "Men's 4.0 Doubles" }
     ],
-    "note": "Rankings and results current as of June 2026."
+    "note": "Rankings and results current as of December 2026."
   },
 
   "media": {
@@ -164,6 +196,9 @@
       "href": "https://www.youtube.com/watch?v=N6mrk8iwPg8"
     },
     "videos": [
+      { "title": "Teen on Tour: Vietnam Masters", "image": "/media/reels/vietnam_masters.webp", "href": "https://www.instagram.com/reel/Dg2blyNxs33/" },
+      { "title": "Faster Hands at the Kitchen", "image": "/media/reels/faster_hands.webp", "href": "https://www.instagram.com/reel/DgZqQNIhsfj/" },
+      { "title": "Target Their Right Hip", "image": "/media/reels/right_hip.webp", "href": "https://www.instagram.com/reel/DgXe5pVODWA/" },
       { "title": "PTV Sports Network", "image": "media/press/IMG_3697.webp", "href": "https://www.youtube.com/watch?v=5tT7XemVFRM" },
       { "title": "PPA Texas Open 2026", "image": "/media/reels/texas_open.webp", "href": "https://www.instagram.com/p/DVzYPKgERBq/" },
       { "title": "Zocker Giveaway", "image": "/media/reels/zocker_giveaway.webp", "href": "https://www.instagram.com/p/DZC7yrnu2va/" },
@@ -178,7 +213,7 @@
   "team": {
     "eyebrow": "Behind the Player",
     "title": "Mackonner's Team",
-    "lede": "Every champion is backed by people who believe in the mission. These are the people in Mackonner's corner.",
+    "lede": "These are the people in Mackonner's corner.",
     "members": [
       { "name": "Dr. Sean Graham", "role": "Performance Manager - Health", "image": "/media/team/sean.webp", "focus": "center top" },
       { "name": "Dr. Jeffrey Lee", "role": "Wellness Coach", "image": "/media/team/jeffrey.webp", "focus": "center 30%" },
@@ -222,7 +257,8 @@
   "coaching": {
     "eyebrow": "Coaching / Clinics",
     "title": "Train With a Champion",
-    "lede": "Mackonner brings the same purpose and discipline that built his game to players who want to level up — from first-time dinkers to tournament competitors.",
+    "lede": "Mackonner brings the same purpose and discipline that built his game to players who want to level up, from first-time dinkers to tournament competitors.",
+    "image": "/media/journey/DSC_9854.webp",
     "offerings": [
       { "title": "Private 1-on-1 Coaching", "body": "Personalized sessions focused on shot mechanics, court IQ, and the mental side of competition." },
       { "title": "Group Clinics", "body": "High-energy clinics for clubs and academies, covering footwork, the kitchen game, and strategy." },

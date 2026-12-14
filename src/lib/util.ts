@@ -21,6 +21,17 @@ export function cloudinaryVideoPoster(src?: string): string | undefined {
 }
 
 /**
+ * Lighter Cloudinary video for the hero: auto quality, 1600px wide, no audio track
+ * (it plays muted). Cuts the current clip from ~57 MB to ~12 MB. Other URLs pass through.
+ */
+export function cloudinaryVideoSmall(src?: string): string | undefined {
+  if (!src || !src.includes("res.cloudinary.com") || !src.includes("/video/upload/")) {
+    return src;
+  }
+  return src.replace("/video/upload/", "/video/upload/q_auto,w_1600,ac_none/");
+}
+
+/**
  * Pull the 11-char video ID out of a YouTube URL (watch?v=, youtu.be/, /embed/,
  * /shorts/). Returns undefined for non-YouTube URLs.
  */

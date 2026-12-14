@@ -50,3 +50,5 @@ planning/
 
 # codegraph
 .codegraph/
+# reports
+reports/

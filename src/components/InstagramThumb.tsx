@@ -32,7 +32,7 @@ export function InstagramThumb({ label, className = "" }: Props) {
         <circle cx="17.2" cy="6.8" r="1.1" fill="currentColor" stroke="none" />
       </svg>
       {label && (
-        <span className="mt-3 px-5 text-center font-display text-sm uppercase leading-tight text-white/90">
+        <span className="mt-3 px-5 text-center cond text-lg leading-tight text-white/90">
           {label}
         </span>
       )}
