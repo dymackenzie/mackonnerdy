@@ -1,69 +1,40 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useState } from "react";
 
 const inputBase =
   "mt-2 w-full border-0 border-b border-ink/25 bg-transparent px-0 py-3 text-ink placeholder:text-muted transition-colors focus:border-ink focus:outline-none";
 
-type Status = "idle" | "sending" | "sent" | "error";
-
 /**
- * Netlify Forms. Netlify can't see forms rendered by Next.js, so the same fields live in
- * public/__forms.html (keep them in sync) and we post to that static file. Without JS the
- * form still posts there directly.
+ * The site is on Vercel with no backend, so sending opens the visitor's email app with
+ * everything filled in. Without JS the form's mailto action does the same, just plainer.
+ * shortcut: some mail apps cut mailto bodies past ~2000 characters, swap in a send route (e.g. Resend) if messages get long
  */
 export function ContactForm({ to }: { to: string }) {
   const [topic, setTopic] = useState("Sponsorship");
-  const [status, setStatus] = useState<Status>("idle");
-  const sentRef = useRef<HTMLParagraphElement>(null);
+  const [mailto, setMailto] = useState<string | null>(null);
 
-  // the form collapses into one line, so bring the thank-you into view and announce it
-  useEffect(() => {
-    if (status !== "sent") return;
-    sentRef.current?.scrollIntoView({ block: "center" });
-    sentRef.current?.focus({ preventScroll: true });
-  }, [status]);
-
-  async function onSubmit(e: React.FormEvent<HTMLFormElement>) {
+  function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
     const data = new FormData(e.currentTarget);
-    setStatus("sending");
-    try {
-      const res = await fetch("/__forms.html", {
-        method: "POST",
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams([...data].map(([k, v]) => [k, String(v)])).toString(),
-      });
-      if (!res.ok) throw new Error(`form post failed: ${res.status}`);
-      setStatus("sent");
-    } catch {
-      setStatus("error");
-    }
-  }
-
-  if (status === "sent") {
-    return (
-      <p ref={sentRef} role="status" tabIndex={-1} className="lead outline-none">
-        Thanks! Your message was sent.
-      </p>
-    );
+    const name = String(data.get("name") ?? "");
+    const email = String(data.get("email") ?? "");
+    const message = String(data.get("message") ?? "");
+    const subject = `${topic} inquiry from ${name}`;
+    const body = `${message}\n\n${name}\n${email}`;
+    const url = `mailto:${to}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setMailto(url);
+    window.location.href = url;
   }
 
   return (
     <form
-      name="contact"
       method="POST"
-      action="/__forms.html"
+      action={`mailto:${to}`}
+      encType="text/plain"
       onSubmit={onSubmit}
       className="grid gap-8"
     >
-      <input type="hidden" name="form-name" value="contact" />
-      <p className="hidden">
-        <label>
-          Don&apos;t fill this out: <input name="bot-field" />
-        </label>
-      </p>
-
       <div className="grid gap-8 sm:grid-cols-2">
         <label className="block">
           <span className="label text-muted">Name</span>
@@ -113,16 +84,16 @@ export function ContactForm({ to }: { to: string }) {
       </label>
 
       <div>
-        <button type="submit" disabled={status === "sending"} className="btn w-fit disabled:opacity-60">
-          {status === "sending" ? "Sending…" : "Send Message"}
+        <button type="submit" className="btn w-fit">
+          Send Message
         </button>
-        {status === "error" && (
-          <p role="alert" className="mt-4">
-            That didn&apos;t send. Please email{" "}
-            <a href={`mailto:${to}`} className="link">
+        {mailto && (
+          <p role="status" className="mt-4">
+            Your email app should open with the message ready to send. If it didn&apos;t, email{" "}
+            <a href={mailto} className="link">
               {to}
-            </a>{" "}
-            instead.
+            </a>
+            .
           </p>
         )}
       </div>

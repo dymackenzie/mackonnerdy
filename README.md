@@ -39,5 +39,5 @@ the repo and deploy; no extra config.
 
 **Vercel** — zero-config; import the repo and deploy.
 
-The contact form is wired for **Netlify Forms** (`data-netlify`) and falls back
-to a `mailto:` action elsewhere.
+The contact form has no backend: sending opens the visitor's email app with
+their message filled in, addressed to the sponsorship email in `content/data.json`.
