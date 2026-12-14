@@ -1,10 +1,15 @@
+import { readFile } from "node:fs/promises";
+import { join } from "node:path";
 import { ImageResponse } from "next/og";
 
-const INK = "#0c0f0e";
-const VOLT = "#c6f500";
+/** PNG copies of app/icon.svg, for browsers and devices that can't use the SVG. Shared by icon + apple-icon. */
+export async function renderMark(size: number, background = "transparent") {
+  const svg = await readFile(join(process.cwd(), "src/app/icon.svg"));
+  // a filled square needs some air round the letters, a see-through one doesn't
+  const markSize = Math.round(size * (background === "transparent" ? 1 : 0.82));
+  // eslint-disable-next-line @next/next/no-img-element
+  const mark = <img src={`data:image/svg+xml;base64,${svg.toString("base64")}`} width={markSize} height={markSize} alt="" />;
 
-/** Square "MD" monogram mark — ink field, volt wordmark. Shared by icon + apple-icon. */
-export function renderMark(size: number) {
   return new ImageResponse(
     (
       <div
@@ -14,15 +19,10 @@ export function renderMark(size: number) {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          background: INK,
-          color: VOLT,
-          fontSize: Math.round(size * 0.5),
-          fontWeight: 700,
-          fontFamily: "sans-serif",
-          letterSpacing: -1,
+          background,
         }}
       >
-        MD
+        {mark}
       </div>
     ),
     { width: size, height: size },

@@ -3,7 +3,7 @@ import { site } from "@/content/site";
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: `${site.name} — ${site.role}`,
+    name: `${site.name} · ${site.role}`,
     short_name: site.name,
     description: site.description,
     start_url: "/",
@@ -11,7 +11,7 @@ export default function manifest(): MetadataRoute.Manifest {
     background_color: "#0c0f0e",
     theme_color: "#0c0f0e",
     icons: [
-      { src: "/favicon.ico", sizes: "any", type: "image/x-icon" },
+      { src: "/apple-icon", sizes: "180x180", type: "image/png" },
     ],
   };
 }
