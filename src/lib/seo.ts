@@ -28,10 +28,10 @@ export function personJsonLd() {
       addressRegion: "BC",
       addressCountry: "CA",
     },
-    knowsAbout: ["Pickleball", "PPA Tour", "CNPL"],
+    knowsAbout: ["Pickleball", "PPA Tour", "APP Tour", "CNPL"],
     memberOf: {
       "@type": "SportsTeam",
-      name: "Vancouver Owls",
+      name: "Toronto United",
       sport: "Pickleball",
     },
     award: home.credentials.map((c) => c.label),

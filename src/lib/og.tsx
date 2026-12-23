@@ -76,7 +76,7 @@ export function renderOgImage() {
               marginTop: 28,
             }}
           >
-            Canadian Singles National Champion · PPA Tour · CNPL
+            2025 Canadian Singles National Champion · PPA Tour · APP Tour · CNPL
           </div>
         </div>
 

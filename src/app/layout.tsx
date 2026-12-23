@@ -38,9 +38,10 @@ export const metadata: Metadata = {
     "Mackonner Dy",
     "pickleball",
     "PPA Tour",
+    "APP Tour",
     "PPA Canada",
     "CNPL",
-    "Vancouver Owls",
+    "Toronto United",
     "Canadian pickleball champion",
   ],
   openGraph: {

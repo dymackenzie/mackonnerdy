@@ -59,7 +59,7 @@ export default function HomePage() {
 
       {/* ---------- RECORD ---------- */}
       <section className="bg-ink text-paper">
-        <Container className="grid grid-cols-2 gap-x-6 gap-y-12 py-20 md:grid-cols-4 md:py-24">
+        <Container className="grid grid-cols-2 gap-x-6 gap-y-12 py-20 md:grid-cols-3 md:py-24">
           {home.stats.map((s) => (
             <div key={s.label}>
               <p className="display text-volt">{s.value}</p>

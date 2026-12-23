@@ -5,7 +5,7 @@
     "tagline": "Play With Purpose. Compete With Faith.",
     "role": "Professional Pickleball Player",
     "location": "Vancouver, Canada",
-    "description": "Mackonner Dy is one of Canada's top junior and emerging professional pickleball players, competing on the PPA Tour, PPA Canada, CNPL, APA, and international events across North America and Asia.",
+    "description": "Mackonner Dy is one of Canada's top junior and emerging professional pickleball players, competing on the PPA Tour, APP Tour, PPA Canada, CNPL, APA, and international events across North America and Asia.",
     "sponsorshipContactName": "Dr. Sean Graham",
     "sponsorshipEmail": "satoripickleball@gmail.com",
     "socials": [
@@ -33,24 +33,26 @@
       "alt": "Portrait of Mackonner Dy",
       "caption": "Vancouver, BC"
     },
-    "intro": "Mackonner Dy is one of ==Canada's top== junior and emerging ==professional pickleball players==, competing on the PPA Tour, PPA Canada, CNPL, and international events across ==North America and Asia==.",
+    "intro": "Mackonner Dy is one of ==Canada's top== junior and emerging ==professional pickleball players==, competing on the PPA Tour, APP Tour, PPA Canada, CNPL, and international events across ==North America and Asia==.",
     "credentials": [
-      { "label": "Canadian Singles National Champion", "meta": "Men's Singles" },
+      { "label": "2025 Canadian Singles National Champion", "meta": "Men's Singles" },
       { "label": "PPA Tour Competitor", "meta": "North America & Asia" },
-      { "label": "Vancouver Owls", "meta": "CNPL" }
+      { "label": "Toronto United", "meta": "CNPL" }
     ],
     "bio": {
       "heading": "The Player",
       "image": "/media/press/IMG_3697.webp",
       "body": [
-        "==National Champion in Men's Singles== and ranked ==Top 5 in Canada== in Men's Doubles (PPA Canada), with a ==global PPA ranking of 220==.",
-        "Known for his ==athleticism, creativity, and quick hands==, he plays a dynamic, unpredictable style. He recently reached the ==Round of 16 at the 2026 PPA Texas Open==, showing he can compete at the highest level, and continues to develop as a member of the ==Vancouver Owls (CNPL)==.",
+        "==2025 National Champion in Men's Singles== and ranked ==Top 5 in Canada== in Men's Doubles (PPA Canada), with a ==global PPA ranking of 220== and a ==global APP ranking of 27== in Men's Doubles. In Canada, he is ==No. 1 in U18 singles and doubles== and ==No. 2 in Men's Open Singles==.",
+        "Known for his ==athleticism, creativity, and quick hands==, he plays a dynamic, unpredictable style. He recently reached the ==Round of 16 at the 2026 PPA Texas Open==, showing he can compete at the highest level, and continues to develop as a member of ==Toronto United (CNPL)==.",
         "Off the court, Mackonner is grounded and marketable, proudly representing his ==Filipino heritage== while helping grow pickleball in ==Canada and across Asia==."
       ]
     },
     "stats": [
-      { "value": "#1", "label": "Canadian Singles Champion" },
+      { "value": "#1", "label": "Canada · U18 Singles & Doubles" },
+      { "value": "#2", "label": "Canada · Men's Open Singles" },
       { "value": "Top 5", "label": "Canada · Men's Doubles" },
+      { "value": "27", "label": "Global APP Ranking, Men's Doubles" },
       { "value": "220", "label": "Global PPA Ranking" },
       { "value": "R16", "label": "2026 PPA Texas Open" }
     ],
@@ -62,9 +64,9 @@
       { "image": "/media/press/DSC_9831.webp", "caption": "SM City Bicutan" }
     ],
     "marquee": [
-      "Canadian Singles National Champion",
+      "2025 Canadian Singles National Champion",
       "PPA Tour Competitor",
-      "Vancouver Owls · CNPL",
+      "Toronto United · CNPL",
       "Global PPA Rank 220",
       "Play With Purpose. Compete With Faith."
     ]
@@ -91,7 +93,7 @@
         "tag": "The Pro Era",
         "image": "/media/journey/TEXAS001.webp",
         "title": "The Global Stage",
-        "body": "The breakthrough came with deep runs in PPA Tour events and international results that caught the attention of the global pickleball community. Whether competing in the high-humidity courts of Asia or the premier venues of North America, Mackonner showed he belonged among the elite."
+        "body": "The breakthrough came with deep runs in PPA and APP Tour events and international results that caught the attention of the global pickleball community. Whether competing in the high-humidity courts of Asia or the premier venues of North America, Mackonner showed he belonged among the elite."
       }
     ],
     "chapters": [
@@ -116,11 +118,16 @@
     "title": "On the Board",
     "rankings": [
       { "label": "PPA Global Ranking", "value": "220" },
+      { "label": "APP Global Ranking, Men's Doubles", "value": "27" },
       { "label": "Canada · Men's Doubles (PPA Canada)", "value": "Top 5" },
-      { "label": "Canada · Men's Singles", "value": "National Champion" },
-      { "label": "Vancouver Owls (CNPL)", "value": "Roster" }
+      { "label": "Canada · Men's Singles, 2025", "value": "National Champion" },
+      { "label": "Canada · U18 Singles", "value": "#1" },
+      { "label": "Canada · U18 Doubles", "value": "#1" },
+      { "label": "Canada · Men's Open Singles", "value": "#2" },
+      { "label": "Toronto United (CNPL)", "value": "Roster" }
     ],
     "tournaments": [
+      { "event": "2026 European Pickleball Open Powered by The APP", "location": "Antalya, Türkiye", "date": "Nov 2026", "result": "Gold", "surface": "Men's Doubles" },
       { "event": "2026 IG Wealth Management National Championship", "location": "Ontario, Canada", "date": "Aug 2026", "result": "Silver", "surface": "Men's Open Singles" },
       { "event": "2026 IG Wealth Management National Championship", "location": "Ontario, Canada", "date": "Aug 2026", "result": "Gold", "surface": "Men's Singles, Provincial Team Competition" },
       { "event": "Fraser Valley Open 2026", "location": "British Columbia, Canada", "date": "Aug 2026", "result": "Gold", "surface": "Men's 5.0 Doubles" },
@@ -216,7 +223,7 @@
     "lede": "These are the people in Mackonner's corner.",
     "members": [
       { "name": "Dr. Sean Graham", "role": "Performance Manager - Health", "image": "/media/team/sean.webp", "focus": "center top" },
-      { "name": "Dr. Jeffrey Lee", "role": "Wellness Coach", "image": "/media/team/jeffrey.webp", "focus": "center 30%" },
+      { "name": "Dr. Jeffrey Lee", "role": "Wellness Coach", "image": "/media/team/jeffrey.webp", "focus": "center 36%" },
       { "name": "Allan Florendo", "role": "Marketing & Brand Manager", "image": "/media/team/alan.webp", "focus": "center" },
       { "name": "Mackenzie Dy", "role": "Digital Content Manager", "image": "/media/team/mackenzie.webp", "focus": "center" },
       { "name": "Heidi Dy", "role": "Directors of Family and Athlete Support", "image": "/media/team/heidi.webp", "focus": "center" },
